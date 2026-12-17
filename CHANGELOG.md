@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.8] - 2026-12-17
+
+### Changed
+
+- Enlarged the header radio icon and full app name to use the available space beside the compact navigation; narrow phones retain a single line and unchanged button heights
+
 ## [1.3.7] - 2026-12-17
 
 ### Fixed

@@ -16,14 +16,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             to="/"
             className="flex min-h-12 shrink-0 items-center gap-1 whitespace-nowrap md:gap-2"
           >
-            <Radio className="size-4 text-primary md:size-5" aria-hidden />
-            <span className="text-xs font-bold tracking-wide uppercase md:text-sm md:tracking-[0.2em]">
+            <Radio className="size-5 shrink-0 text-primary min-[360px]:size-6" aria-hidden />
+            <span className="text-sm font-bold uppercase min-[360px]:text-base md:tracking-wide">
               {t("app.name")}
             </span>
           </Link>
           <nav
             aria-label={t("nav.main")}
-            className="flex min-w-0 items-center justify-self-end p-1 md:gap-1"
+            className="flex min-w-0 items-center justify-self-end py-1 md:gap-1 md:p-1"
           >
             <InstallButton />
             <Link
