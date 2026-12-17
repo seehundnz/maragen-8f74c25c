@@ -74,6 +74,9 @@ export function PositionPanel({
           </p>
         </div>
       </div>
+      <p role="status" className="sr-only">
+        {error ? t(`call.gpsError.${error}`) : fix?.manual ? t("call.manualEntry") : ""}
+      </p>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" size="sm" onClick={refresh} disabled={loading}>
           <RefreshCw className={loading ? "animate-spin" : ""} /> {t("call.refreshFix")}

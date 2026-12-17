@@ -1,5 +1,7 @@
 export const cs = {
   "app.name": "VHF Volání",
+  "nav.main": "Hlavní navigace",
+  "nav.calls": "Rádiová volání",
   "nav.vessels": "Plavidla",
   "nav.settings": "Nastavení",
   "nav.privacy": "Ochrana údajů a tiráž",

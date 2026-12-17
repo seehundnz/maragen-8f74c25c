@@ -1,5 +1,7 @@
 export const fr = {
   "app.name": "Appel VHF",
+  "nav.main": "Navigation principale",
+  "nav.calls": "Appels radio",
   "nav.vessels": "Navires",
   "nav.settings": "Réglages",
   "nav.privacy": "Confidentialité & mentions légales",

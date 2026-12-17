@@ -1,5 +1,7 @@
 export const nb = {
   "app.name": "VHF-oppkall",
+  "nav.main": "Hovednavigasjon",
+  "nav.calls": "Radiooppkall",
   "nav.vessels": "Fartøy",
   "nav.settings": "Innstillinger",
   "nav.privacy": "Personvern og kontaktinfo",

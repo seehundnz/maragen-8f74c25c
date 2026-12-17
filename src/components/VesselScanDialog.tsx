@@ -96,7 +96,10 @@ export function VesselScanDialog({
               aria-label={t("share.scanTitle")}
             />
             {cameraError && (
-              <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-muted-foreground">
+              <div
+                role="status"
+                className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-muted-foreground"
+              >
                 {t("share.cameraError")}
               </div>
             )}
@@ -105,11 +108,17 @@ export function VesselScanDialog({
             <Label htmlFor="share-code">{t("share.pasteLabel")}</Label>
             <Input
               id="share-code"
+              aria-invalid={Boolean(pasteError)}
+              aria-describedby={pasteError ? "share-code-error" : undefined}
               value={pasted}
               onChange={(e) => setPasted(e.target.value)}
               placeholder="VHFV1:…"
             />
-            {pasteError && <p className="text-xs text-destructive">{pasteError}</p>}
+            {pasteError && (
+              <p id="share-code-error" role="alert" className="text-xs text-destructive">
+                {pasteError}
+              </p>
+            )}
             <Button
               variant="secondary"
               className="w-full"

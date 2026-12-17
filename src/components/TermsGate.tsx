@@ -42,7 +42,7 @@ export function TermsGate({ children }: { children: React.ReactNode }) {
   const points = ["gate.p1", "gate.p2", "gate.p3", "gate.p4"] as const;
 
   return (
-    <div className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-y-auto bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+    <main className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-y-auto bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-8">
         <div className="mb-6 flex justify-end">
           <Select
@@ -117,6 +117,6 @@ export function TermsGate({ children }: { children: React.ReactNode }) {
           {t("gate.accept")}
         </Button>
       </div>
-    </div>
+    </main>
   );
 }

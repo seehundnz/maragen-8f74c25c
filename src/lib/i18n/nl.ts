@@ -1,5 +1,7 @@
 export const nl = {
   "app.name": "VHF-oproep",
+  "nav.main": "Hoofdnavigatie",
+  "nav.calls": "Radio-oproepen",
   "nav.vessels": "Vaartuigen",
   "nav.settings": "Instellingen",
   "nav.privacy": "Privacy & colofon",

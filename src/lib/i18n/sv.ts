@@ -1,5 +1,7 @@
 export const sv = {
   "app.name": "VHF-anrop",
+  "nav.main": "Huvudnavigering",
+  "nav.calls": "Radioanrop",
   "nav.vessels": "Fartyg",
   "nav.settings": "Inställningar",
   "nav.privacy": "Integritet & Info",

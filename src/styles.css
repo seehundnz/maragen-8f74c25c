@@ -75,23 +75,23 @@
   --popover-foreground: oklch(0.96 0.01 240);
 
   /* Accent tokens — overridden per call type via [data-call] */
-  --primary: oklch(0.62 0.23 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.62 0.23 27);
-  --accent-foreground: oklch(0.99 0 0);
-  --ring: oklch(0.62 0.23 27);
+  --primary: oklch(0.68 0.21 27);
+  --primary-foreground: oklch(0.12 0.02 25);
+  --accent: oklch(0.68 0.21 27);
+  --accent-foreground: oklch(0.12 0.02 25);
+  --ring: oklch(0.68 0.21 27);
 
   --secondary: oklch(0.31 0.045 255);
   --secondary-foreground: oklch(0.96 0.01 240);
   --muted: oklch(0.29 0.04 255);
   --muted-foreground: oklch(0.74 0.03 245);
-  --destructive: oklch(0.62 0.23 27);
+  --destructive: oklch(0.68 0.21 27);
   --success: oklch(0.72 0.17 160);
   --warning: oklch(0.8 0.16 80);
-  --destructive-foreground: oklch(0.99 0 0);
+  --destructive-foreground: oklch(0.12 0.02 25);
   --border: oklch(0.36 0.04 255);
   --input: oklch(0.36 0.04 255);
-  --chart-1: oklch(0.62 0.23 27);
+  --chart-1: oklch(0.68 0.21 27);
   --chart-2: oklch(0.72 0.18 55);
   --chart-3: oklch(0.85 0.17 95);
   --chart-4: oklch(0.72 0.19 145);
@@ -108,12 +108,12 @@
 
 /* Call-type accent theming */
 [data-call="mayday"] {
-  --primary: oklch(0.6 0.24 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.6 0.24 27);
-  --accent-foreground: oklch(0.99 0 0);
-  --ring: oklch(0.6 0.24 27);
-  --call-soft: oklch(0.6 0.24 27 / 14%);
+  --primary: oklch(0.68 0.21 27);
+  --primary-foreground: oklch(0.12 0.02 25);
+  --accent: oklch(0.68 0.21 27);
+  --accent-foreground: oklch(0.12 0.02 25);
+  --ring: oklch(0.68 0.21 27);
+  --call-soft: oklch(0.68 0.21 27 / 14%);
 }
 
 [data-call="panpan"] {
@@ -191,21 +191,21 @@
 }
 
 .light [data-call="panpan"] {
-  --primary: oklch(0.58 0.18 55);
+  --primary: oklch(0.55 0.17 55);
   --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.58 0.18 55);
+  --accent: oklch(0.55 0.17 55);
   --accent-foreground: oklch(0.99 0 0);
-  --ring: oklch(0.58 0.18 55);
-  --call-soft: oklch(0.58 0.18 55 / 10%);
+  --ring: oklch(0.55 0.17 55);
+  --call-soft: oklch(0.55 0.17 55 / 10%);
 }
 
 .light [data-call="securite"] {
-  --primary: oklch(0.62 0.15 85);
+  --primary: oklch(0.52 0.12 85);
   --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.62 0.15 85);
+  --accent: oklch(0.52 0.12 85);
   --accent-foreground: oklch(0.99 0 0);
-  --ring: oklch(0.62 0.15 85);
-  --call-soft: oklch(0.62 0.15 85 / 12%);
+  --ring: oklch(0.52 0.12 85);
+  --call-soft: oklch(0.52 0.12 85 / 12%);
 }
 
 .light [data-call="standard"] {
@@ -240,7 +240,7 @@
   --secondary: oklch(0.2 0.04 25);
   --secondary-foreground: oklch(0.78 0.13 25);
   --muted: oklch(0.18 0.03 25);
-  --muted-foreground: oklch(0.58 0.1 25);
+  --muted-foreground: oklch(0.62 0.1 25);
   --destructive: oklch(0.62 0.22 27);
   --success: oklch(0.6 0.15 30);
   --warning: oklch(0.7 0.16 45);
@@ -280,5 +280,24 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Keep keyboard focus visible, including in forced-colour modes. */
+@layer base {
+  :where(a, button, input, textarea, [role="switch"], [role="combobox"]):focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

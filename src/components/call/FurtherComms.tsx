@@ -13,7 +13,7 @@ export function FurtherComms() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="group flex w-full cursor-pointer items-center justify-between text-left text-sm font-black tracking-widest text-foreground uppercase"
+        className="group flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-sm font-black tracking-widest text-foreground uppercase"
         aria-expanded={open}
       >
         <span className="pr-2">{t("comms.title")}</span>
@@ -29,7 +29,10 @@ export function FurtherComms() {
               <p className="text-sm font-bold tracking-widest text-foreground uppercase">
                 {t(item.heading)}
               </p>
-              <p className="font-mono text-base leading-relaxed break-words whitespace-pre-wrap">
+              <p
+                lang="en"
+                className="font-mono text-base leading-relaxed break-words whitespace-pre-wrap"
+              >
                 {item.text}
               </p>
             </div>

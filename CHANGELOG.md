@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.5] - 2026-12-17
+
+### Fixed
+- Mobile navigation links have translated accessible names; navigation regions are clearly distinguished
+- Reading mode uses a modal dialog with keyboard focus management, Escape dismissal and focus restoration
+- Enlarged touch controls and improved text contrast in dark, light and night display modes
+- Added main landmarks to consent and exceptional screens, associated validation errors, and restrained status announcements
+- English radio passages are identified for screen readers; dialog close labels follow the selected language
+- Visible keyboard focus and reduced-motion support across shared controls
+
 ## [1.3.4] - 2026-12-17
 
 ### Fixed

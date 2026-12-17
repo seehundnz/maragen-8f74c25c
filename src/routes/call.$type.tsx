@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Copy, Maximize2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -62,6 +62,7 @@ function CallPage() {
     settings.intervalSeconds,
   );
   const speech = useSpeech();
+  const readButtonRef = useRef<HTMLButtonElement>(null);
   const [readMode, setReadMode] = useState(false);
   const [input, setInput] = useState<CallInput>({
     nature: "",
@@ -158,7 +159,7 @@ function CallPage() {
           {type !== "standard" && <Channel16Notice />}
 
           <section className="rounded-xl border-2 border-primary bg-card p-4">
-            <div className="mb-3 grid grid-cols-[1fr_auto] items-center gap-3">
+            <div className="mb-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
               <h2 className="text-sm font-bold tracking-widest text-primary uppercase">
                 {t("call.radioScript")}
               </h2>
@@ -170,12 +171,15 @@ function CallPage() {
                 <Button size="sm" variant="secondary" onClick={share}>
                   <Share2 /> {t("call.share")}
                 </Button>
-                <Button size="sm" onClick={() => setReadMode(true)}>
+                <Button ref={readButtonRef} size="sm" onClick={() => setReadMode(true)}>
                   <Maximize2 /> {t("call.read")}
                 </Button>
               </div>
             </div>
-            <pre className="font-mono text-base leading-relaxed break-words whitespace-pre-wrap">
+            <pre
+              lang="en"
+              className="font-mono text-base leading-relaxed break-words whitespace-pre-wrap"
+            >
               {script}
             </pre>
             <p className="mt-3 text-xs text-muted-foreground">{t("call.scriptEnglishNote")}</p>
@@ -191,6 +195,8 @@ function CallPage() {
 
       {readMode && (
         <ReadModeOverlay
+          type={type}
+          returnFocusRef={readButtonRef}
           label={meta.label}
           script={script}
           showChannel16={type !== "standard"}

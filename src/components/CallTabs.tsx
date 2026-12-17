@@ -6,7 +6,10 @@ import { useT } from "@/lib/i18n";
 export function CallTabs({ active }: { active: CallType }) {
   const { t } = useT();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav
+      aria-label={t("nav.calls")}
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+    >
       <div className="mx-auto grid max-w-3xl grid-cols-4">
         {CALL_TYPES.map((type) => {
           const isActive = type === active;

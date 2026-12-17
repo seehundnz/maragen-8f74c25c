@@ -1,5 +1,7 @@
 export const hr = {
   "app.name": "VHF Poziv",
+  "nav.main": "Glavna navigacija",
+  "nav.calls": "Radijski pozivi",
   "nav.vessels": "Plovila",
   "nav.settings": "Postavke",
   "nav.privacy": "Privatnost i impresum",

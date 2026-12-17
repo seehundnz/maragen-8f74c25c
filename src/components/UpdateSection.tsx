@@ -106,7 +106,7 @@ export function UpdateSection() {
             ) : (
               <WifiOff className="size-4 text-destructive" aria-hidden />
             )}
-            <span>{online ? t("settings.online") : t("settings.offline")}</span>
+            <span role="status">{online ? t("settings.online") : t("settings.offline")}</span>
           </div>
         </div>
         <div className="rounded-lg border border-border p-2">
@@ -155,13 +155,15 @@ export function UpdateSection() {
         )}
       </div>
 
-      {available ? (
-        <p className="text-xs text-primary">{t("settings.updateAvailable")}</p>
-      ) : checked ? (
-        <p className="text-xs text-muted-foreground">{t("settings.upToDate")}</p>
-      ) : (
-        <p className="text-xs text-muted-foreground">{t("settings.updateHint")}</p>
-      )}
+      <div role="status">
+        {available ? (
+          <p className="text-xs text-primary">{t("settings.updateAvailable")}</p>
+        ) : checked ? (
+          <p className="text-xs text-muted-foreground">{t("settings.upToDate")}</p>
+        ) : (
+          <p className="text-xs text-muted-foreground">{t("settings.updateHint")}</p>
+        )}
+      </div>
     </section>
   );
 }

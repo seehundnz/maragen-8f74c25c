@@ -94,6 +94,8 @@ function SettingsPage() {
             <Label htmlFor="interval">{t("settings.interval")}</Label>
             <Input
               id="interval"
+              aria-invalid={!intervalValid}
+              aria-describedby={intervalValid ? "interval-hint" : "interval-hint interval-error"}
               type="number"
               min={2}
               max={300}
@@ -103,9 +105,13 @@ function SettingsPage() {
               }
               className="max-w-32"
             />
-            <p className="mt-1 text-xs text-muted-foreground">{t("settings.intervalHint")}</p>
+            <p id="interval-hint" className="mt-1 text-xs text-muted-foreground">
+              {t("settings.intervalHint")}
+            </p>
             {!intervalValid && (
-              <p className="mt-1 text-xs text-destructive">{t("settings.intervalError")}</p>
+              <p id="interval-error" role="alert" className="mt-1 text-xs text-destructive">
+                {t("settings.intervalError")}
+              </p>
             )}
           </div>
         </section>

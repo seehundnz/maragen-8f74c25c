@@ -2,6 +2,8 @@ import type { Dictionary } from "./en";
 
 export const de: Dictionary = {
   "app.name": "UKW-Funkruf",
+  "nav.main": "Hauptnavigation",
+  "nav.calls": "Funkrufe",
   "nav.vessels": "Schiffe",
   "nav.settings": "Einstellungen",
   "nav.privacy": "Datenschutz & Impressum",
