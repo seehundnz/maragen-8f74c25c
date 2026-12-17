@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildScript, type TemplateContext } from "./templates";
-import type { CallInput, Vessel } from "./types";
+import { CALL_TYPES, type CallInput, type Vessel } from "./types";
 
 const vessel: Vessel = {
   id: "v1",
@@ -78,5 +78,22 @@ describe("missing data", () => {
     const script = buildScript("mayday", ctx({}, null));
     expect(script).toContain("[VESSEL NAME]");
     expect(script).toContain("[MMSI]");
+  });
+});
+
+describe.each(CALL_TYPES)("%s channel priority", (type) => {
+  it("uses the entered channel before vessel and app defaults", () => {
+    const context = { ...ctx({ channel: "77" }, { ...vessel, channel: "72" }), defaultChannel: "16" };
+    expect(buildScript(type, context)).toContain("VHF channel 77");
+  });
+
+  it("uses the vessel channel when the channel field is empty", () => {
+    const context = { ...ctx({ channel: "" }, { ...vessel, channel: "72" }), defaultChannel: "16" };
+    expect(buildScript(type, context)).toContain("VHF channel 72");
+  });
+
+  it("uses the app default when neither field nor vessel supplies a channel", () => {
+    expect(buildScript(type, { ...ctx({ channel: "" }), defaultChannel: "16" })).toContain("VHF channel 16");
+    expect(buildScript(type, { ...ctx({ channel: "" }, null), defaultChannel: "16" })).toContain("VHF channel 16");
   });
 });

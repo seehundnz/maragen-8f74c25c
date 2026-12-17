@@ -8,6 +8,7 @@ export interface TemplateContext {
   fix: Fix | null;
   now: Date;
   input: CallInput;
+  defaultChannel?: string;
   positionFormat: "ddm" | "dd";
 }
 
@@ -46,7 +47,7 @@ function description(vessel: Vessel | null): string | null {
 
 export function buildScript(type: CallType, ctx: TemplateContext): string {
   const { input, vessel } = ctx;
-  const channel = value(input.channel || vessel?.channel, "CHANNEL");
+  const channel = value(input.channel || vessel?.channel || ctx.defaultChannel, "CHANNEL");
   const pob = (input.pob || vessel?.pob || "").trim();
   const desc = description(vessel);
   const lines: string[] = [];
