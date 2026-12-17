@@ -28,7 +28,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={() => setSettings((s) => ({ ...s, theme: nextTheme(resolveTheme(s)) }))}
-      className="shrink-0 text-muted-foreground hover:text-foreground"
+      className="w-8 shrink-0 text-muted-foreground hover:text-foreground md:w-12"
     >
       <Icon className="size-4" aria-hidden />
     </Button>

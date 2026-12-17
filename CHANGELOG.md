@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.7] - 2026-12-17
+
+### Fixed
+
+- Phone headers keep the full app name and all navigation icons on one line without swiping; compact horizontal spacing preserves 48 px button height, while larger screens retain full menu labels
+
 ## [1.3.6] - 2026-12-17
 
 ### Fixed

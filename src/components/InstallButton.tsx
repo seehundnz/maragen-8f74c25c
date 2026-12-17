@@ -64,11 +64,11 @@ export function InstallButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        className="flex min-h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:min-w-12 md:px-3"
       >
         <Download className="size-4" aria-hidden />
-        <span className="hidden sm:inline">{t("nav.install")}</span>
-        <span className="sr-only sm:hidden">{t("nav.install")}</span>
+        <span className="hidden md:inline">{t("nav.install")}</span>
+        <span className="sr-only md:hidden">{t("nav.install")}</span>
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>

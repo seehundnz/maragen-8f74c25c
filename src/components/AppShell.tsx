@@ -11,39 +11,47 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b border-border bg-background pt-[calc(env(safe-area-inset-top)+0.5rem)]">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:py-3.5">
-          <Link to="/" className="flex min-h-12 items-center gap-2">
-            <Radio className="size-5 text-primary" aria-hidden />
-            <span className="text-sm font-bold tracking-[0.2em] uppercase">{t("app.name")}</span>
+        <div className="mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)] items-center gap-1 px-3 py-3 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] md:gap-2 md:px-4 md:pl-[max(1rem,env(safe-area-inset-left))] md:pr-[max(1rem,env(safe-area-inset-right))] sm:py-3.5">
+          <Link
+            to="/"
+            className="flex min-h-12 shrink-0 items-center gap-1 whitespace-nowrap md:gap-2"
+          >
+            <Radio className="size-4 text-primary md:size-5" aria-hidden />
+            <span className="text-xs font-bold tracking-wide uppercase md:text-sm md:tracking-[0.2em]">
+              {t("app.name")}
+            </span>
           </Link>
-          <nav aria-label={t("nav.main")} className="flex flex-wrap items-center gap-1">
+          <nav
+            aria-label={t("nav.main")}
+            className="flex min-w-0 items-center justify-self-end p-1 md:gap-1"
+          >
             <InstallButton />
             <Link
               to="/vessels"
               aria-label={t("nav.vessels")}
-              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:min-w-12 md:px-3"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <Ship className="size-4" aria-hidden />
-              <span className="hidden sm:inline">{t("nav.vessels")}</span>
+              <span className="hidden md:inline">{t("nav.vessels")}</span>
             </Link>
             <Link
               to="/guide"
               aria-label={t("nav.guide")}
-              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:min-w-12 md:px-3"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <BookOpen className="size-4" aria-hidden />
-              <span className="hidden sm:inline">{t("nav.guide")}</span>
+              <span className="hidden md:inline">{t("nav.guide")}</span>
             </Link>
             <Link
               to="/settings"
               aria-label={t("nav.settings")}
-              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:min-w-12 md:px-3"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <SettingsIcon className="size-4" aria-hidden />
-              <span className="hidden sm:inline">{t("nav.settings")}</span>
+              <span className="hidden md:inline">{t("nav.settings")}</span>
             </Link>
             <ThemeToggle />
           </nav>
