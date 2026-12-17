@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.9] - 2026-12-17
+
+### Fixed
+
+- Restored the original compact mobile switch styling (36 × 20 px track, 16 px thumb) in settings; normal action button sizes remain unchanged
+
 ## [1.3.8] - 2026-12-17
 
 ### Changed
