@@ -82,7 +82,7 @@ function VesselsPage() {
     <AppShell>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">{t("vessels.title")}</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" onClick={() => setScanOpen(true)}>
             <ScanLine /> {t("share.scan")}
           </Button>
@@ -104,7 +104,7 @@ function VesselsPage() {
           {vessels.map((v) => (
             <li
               key={v.id}
-              className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-4"
+              className="flex flex-col items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row"
             >
               <div>
                 <p className="flex items-center gap-2 font-semibold">
@@ -124,7 +124,7 @@ function VesselsPage() {
                   </p>
                 )}
               </div>
-              <div className="flex shrink-0 gap-1">
+              <div className="flex shrink-0 flex-wrap gap-1">
                 <Button
                   variant="ghost"
                   size="icon"

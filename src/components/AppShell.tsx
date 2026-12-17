@@ -12,7 +12,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b border-border bg-background pt-[calc(env(safe-area-inset-top)+0.5rem)]">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:py-3.5">
-          <Link to="/" className="flex min-h-11 items-center gap-2">
+          <Link to="/" className="flex min-h-12 items-center gap-2">
             <Radio className="size-5 text-primary" aria-hidden />
             <span className="text-sm font-bold tracking-[0.2em] uppercase">{t("app.name")}</span>
           </Link>
@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               to="/vessels"
               aria-label={t("nav.vessels")}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <Ship className="size-4" aria-hidden />
@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               to="/guide"
               aria-label={t("nav.guide")}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <BookOpen className="size-4" aria-hidden />
@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               to="/settings"
               aria-label={t("nav.settings")}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "bg-secondary text-foreground" }}
             >
               <SettingsIcon className="size-4" aria-hidden />

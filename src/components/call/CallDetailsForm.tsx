@@ -127,7 +127,7 @@ export function CallDetailsForm({
                 key={preset.key}
                 type="button"
                 onClick={() => setInput((i) => ({ ...i, nature: preset.value }))}
-                className="min-h-11 rounded-full border border-border px-3 py-2 text-xs transition-colors hover:border-primary hover:text-primary"
+                className="min-h-12 rounded-full border border-border px-3 py-2 text-sm transition-colors hover:border-primary hover:text-primary"
               >
                 {t(preset.key)}
               </button>

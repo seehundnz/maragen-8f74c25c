@@ -12,7 +12,7 @@ export function DscSection() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="group flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-sm font-black tracking-widest text-primary uppercase"
+        className="group flex min-h-12 w-full cursor-pointer items-center justify-between text-left text-sm font-black tracking-widest text-primary uppercase"
         aria-expanded={open}
       >
         <span className="flex min-w-0 flex-1 items-center gap-2 pr-2 leading-tight break-words">

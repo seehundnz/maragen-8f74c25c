@@ -9,9 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.6] - 2026-12-17
+
+### Fixed
+
+- All shared action buttons now have a minimum height of 48 px, prevent flex shrinking, and use readable labels even in the small variant; large actions are at least 56 px tall
+- Header actions, situation presets, expandable sections, select triggers, switches and dialog close buttons use consistent 48 px touch targets
+
 ## [1.3.5] - 2026-12-17
 
 ### Fixed
+
 - Mobile navigation links have translated accessible names; navigation regions are clearly distinguished
 - Reading mode uses a modal dialog with keyboard focus management, Escape dismissal and focus restoration
 - Enlarged touch controls and improved text contrast in dark, light and night display modes
@@ -22,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.4] - 2026-12-17
 
 ### Fixed
+
 - Mayday, Pan-Pan and Sécurité scripts always use VHF channel 16, regardless of entered, vessel or app channels; their channel field is read-only
 - Standard calls retain channel priority: entered channel, vessel channel, then app default
 - Regression tests cover fixed channel 16 for all three call types and unchanged Standard call priority
@@ -29,52 +38,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.3] - 2026-12-17
 
 ### Fixed
+
 - Radio scripts now use the entered VHF channel first, then the vessel profile's default channel, and finally the app-wide default; the script matches the channel suggested in the form
 - Regression tests cover channel priority for all four call types
 
 ## [1.3.2] - 2026-10-22
 
 ### Fixed
+
 - Manual position: empty fields no longer set 0° N 0° E; values outside ±90° / ±180° are rejected; a comma is accepted as decimal separator
 - Positions just below a full degree no longer read "60.00 minutes" but carry over to the next degree
 - GPS error messages are now shown in the selected language
 - "Check for updates" now shows a message when there is no internet connection
 
 ### Changed
+
 - Further-communication radio phrases are kept in one place (still always in English); only their headings are translated
 - Mayday/call page split into smaller parts; the "Speak" button no longer rebuilds every second
 - Automatic tests for radio scripts and position formatting
 - Consistent code formatting
 
 ### Removed
+
 - About 30 unused packages and the old red-light switch setting left over from before the three display modes
 
 ## [1.3.1] - 2026-10-10
 
 ### Fixed
+
 - Published app showed "This page didn't load" after the 1.3.0 update: pinned the bundler to a working version.
 
 ## [1.3.0] - 2026-10-10
 
 ### Changed
+
 - Updated all app packages to their latest compatible versions; resolved three known security advisories in build tools
 - Status icons in Settings now use theme colours that adapt to dark, light and night mode
 - AI voice requests are now limited to 2,000 characters
 
 ### Fixed
+
 - Translated remaining English status labels (offline service, online/offline) in several languages
 
 ### Removed
+
 - Unused interface building blocks
 
 ## [1.2.3] - 2026-10-03
 
 ### Changed
+
 - Repository ignore list now excludes environment files, TypeScript cache and workspace cache.
 
 ## [1.2.2] - 2026-10-03
 
 ### Fixed
+
 - Header spacing below the status bar on iPad; solid header background so the top row no longer looks blurred.
 
 ## [1.2.1] - 2026-09-16
@@ -100,7 +119,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Position format dropdown in Settings is now wide enough for long labels while staying within the screen on small phones (`w-full max-w-md`)
-
 
 ## [1.1.1] - 2026-09-08
 

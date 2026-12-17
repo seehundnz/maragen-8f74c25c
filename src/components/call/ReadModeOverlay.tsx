@@ -53,11 +53,11 @@ export function ReadModeOverlay({
           }}
         >
           <div className="mx-auto w-full max-w-3xl shrink-0">
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <DialogPrimitive.Title className="text-lg font-black tracking-widest text-primary">
                 {label}
               </DialogPrimitive.Title>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {speakButton}
                 <Button variant="secondary" size="sm" onClick={onClose}>
                   <X /> {t("call.close")}
