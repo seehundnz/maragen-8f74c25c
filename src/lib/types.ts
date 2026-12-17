@@ -73,7 +73,7 @@ export const CALL_META: Record<
       "Generate a spoken Sécurité safety broadcast to all stations with your live position.",
   },
   standard: {
-    label: "Routine",
+    label: "ROUTINE",
     short: "Routine",
     title: "Standard Routine Call",
     description:
