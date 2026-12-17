@@ -164,9 +164,10 @@ export function CallDetailsForm({
           <Input
             id="channel"
             inputMode="numeric"
-            value={input.channel}
+            value={type === "standard" ? input.channel : "16"}
+            readOnly={type !== "standard"}
             onChange={(e) => setInput((i) => ({ ...i, channel: e.target.value }))}
-            placeholder={activeVessel?.channel || defaultChannel}
+            placeholder={type === "standard" ? activeVessel?.channel || defaultChannel : "16"}
           />
         </div>
       </div>

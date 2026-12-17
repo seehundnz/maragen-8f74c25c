@@ -47,7 +47,9 @@ function description(vessel: Vessel | null): string | null {
 
 export function buildScript(type: CallType, ctx: TemplateContext): string {
   const { input, vessel } = ctx;
-  const channel = value(input.channel || vessel?.channel || ctx.defaultChannel, "CHANNEL");
+  const channel = type === "standard"
+    ? value(input.channel || vessel?.channel || ctx.defaultChannel, "CHANNEL")
+    : "16";
   const pob = (input.pob || vessel?.pob || "").trim();
   const desc = description(vessel);
   const lines: string[] = [];

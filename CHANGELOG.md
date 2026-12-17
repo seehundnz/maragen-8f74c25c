@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **MINOR** — new features, backwards-compatible
 - **PATCH** — bug fixes, text corrections, small improvements
 
+## [1.3.4] - 2026-12-17
+
+### Fixed
+- Mayday, Pan-Pan and Sécurité scripts always use VHF channel 16, regardless of entered, vessel or app channels; their channel field is read-only
+- Standard calls retain channel priority: entered channel, vessel channel, then app default
+- Regression tests cover fixed channel 16 for all three call types and unchanged Standard call priority
+
 ## [1.3.3] - 2026-12-17
 
 ### Fixed

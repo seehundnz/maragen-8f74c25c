@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildScript, type TemplateContext } from "./templates";
-import { CALL_TYPES, type CallInput, type Vessel } from "./types";
+import { type CallInput, type Vessel } from "./types";
 
 const vessel: Vessel = {
   id: "v1",
@@ -81,7 +81,24 @@ describe("missing data", () => {
   });
 });
 
-describe.each(CALL_TYPES)("%s channel priority", (type) => {
+describe.each(["mayday", "panpan", "securite"] as const)("%s fixed channel", (type) => {
+  it("always uses channel 16 even when entered, vessel and app channels differ", () => {
+    const context = { ...ctx({ channel: "77" }, { ...vessel, channel: "72" }), defaultChannel: "06" };
+    expect(buildScript(type, context)).toContain("I am listening on VHF channel 16");
+  });
+
+  it("uses channel 16 when the input is empty and a vessel channel is saved", () => {
+    const context = { ...ctx({ channel: "" }, { ...vessel, channel: "72" }), defaultChannel: "06" };
+    expect(buildScript(type, context)).toContain("I am listening on VHF channel 16");
+  });
+
+  it("uses channel 16 without a vessel or app default", () => {
+    expect(buildScript(type, ctx({ channel: "" }, null))).toContain("I am listening on VHF channel 16");
+  });
+});
+
+describe("standard channel priority", () => {
+  const type = "standard";
   it("uses the entered channel before vessel and app defaults", () => {
     const context = { ...ctx({ channel: "77" }, { ...vessel, channel: "72" }), defaultChannel: "16" };
     expect(buildScript(type, context)).toContain("VHF channel 77");
